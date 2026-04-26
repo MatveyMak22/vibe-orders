@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# vibe.orders
 
-## Getting Started
+Лендинг с формой заявок для приёма заказов на разработку. Уведомления о новых заявках приходят в Telegram.
 
-First, run the development server:
+Стек: Next.js 16 (App Router) + Tailwind CSS 4 + TypeScript. Деплой — Vercel.
+
+## Возможности
+
+- Форма заявки с полями: имя, контакт, тип проекта, бюджет, срок, описание
+- POST-эндпоинт `/api/orders` валидирует данные и шлёт сообщение в Telegram
+- Honeypot-поле от спам-ботов
+- Тёмный неоновый дизайн в «вайб»-стиле
+
+## Локальный запуск
 
 ```bash
+npm install
+cp .env.example .env.local
+# заполни TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Сайт откроется на http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Настройка Telegram-уведомлений
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Открой Telegram, найди [@BotFather](https://t.me/BotFather), отправь `/newbot` и пройди шаги. Скопируй токен — это `TELEGRAM_BOT_TOKEN`.
+2. Отправь своему новому боту любое сообщение (например, `/start`).
+3. Открой в браузере `https://api.telegram.org/bot<TOKEN>/getUpdates` (подставив токен) и найди `chat.id` — это `TELEGRAM_CHAT_ID`.
+4. Добавь оба значения в `.env.local` локально и в Project Settings → Environment Variables в Vercel для продакшена.
 
-## Learn More
+> Если хочешь, чтобы заявки падали в группу — добавь бота в группу, разреши ему читать сообщения, отправь любое сообщение, и `chat.id` группы появится в `getUpdates` (он отрицательный).
 
-To learn more about Next.js, take a look at the following resources:
+## Деплой на Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Создай проект в Vercel из этого репозитория.
+2. В Settings → Environment Variables добавь `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID`.
+3. Vercel сам соберёт и задеплоит при пуше в `main`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Структура
 
-## Deploy on Vercel
+- `src/app/page.tsx` — главная страница (hero + форма)
+- `src/components/OrderForm.tsx` — клиентский компонент формы
+- `src/app/api/orders/route.ts` — API-эндпоинт, отправляющий уведомления в Telegram
+- `src/app/globals.css` — стили (неоновые градиенты, glassmorphism, анимации)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Скрипты
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — dev-сервер
+- `npm run build` — production-сборка
+- `npm run start` — запуск собранного приложения
+- `npm run lint` — ESLint
