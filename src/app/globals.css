@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #05060a;
+  --foreground: #ededed;
+  --neon-pink: #ff2bd6;
+  --neon-cyan: #00f0ff;
+  --neon-purple: #9d4dff;
 }
 
 @theme inline {
@@ -12,15 +15,96 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  background-image:
+    radial-gradient(
+      circle at 20% 10%,
+      rgba(157, 77, 255, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 0%,
+      rgba(0, 240, 255, 0.14),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(255, 43, 214, 0.18),
+      transparent 60%
+    );
+  background-attachment: fixed;
+}
+
+/* subtle moving grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(157, 77, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+@keyframes neon-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 18px rgba(255, 43, 214, 0.5),
+      0 0 40px rgba(157, 77, 255, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(0, 240, 255, 0.55),
+      0 0 60px rgba(157, 77, 255, 0.5);
+  }
+}
+
+.neon-pulse {
+  animation: neon-pulse 3.5s ease-in-out infinite;
+}
+
+.neon-text {
+  background: linear-gradient(
+    90deg,
+    var(--neon-cyan),
+    var(--neon-purple),
+    var(--neon-pink)
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shift 6s linear infinite;
+}
+
+@keyframes shift {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.glass {
+  background: rgba(15, 16, 26, 0.6);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.input-neon {
+  background: rgba(10, 10, 18, 0.7);
+  border: 1px solid rgba(157, 77, 255, 0.25);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input-neon:focus {
+  outline: none;
+  border-color: rgba(0, 240, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
 }
