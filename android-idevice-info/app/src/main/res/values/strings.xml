@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">iDevice Info</string>
+    <string name="btn_check_device">Check Device</string>
+    <string name="status_idle">Connect iPhone via USB OTG and tap Check Device</string>
+    <string name="status_searching">Searching for iPhone…</string>
+    <string name="status_permission">Requesting USB permission…</string>
+    <string name="status_connecting">Connecting to device…</string>
+    <string name="status_reading">Reading device info…</string>
+    <string name="status_done">Done</string>
+    <string name="status_error">Error</string>
+</resources>

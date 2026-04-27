@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+_build/
+
+# Android Studio
+*.iml
+.idea/
+local.properties
+
+# NDK
+.cxx/
+.externalNativeBuild/
+
+# Cross-compiled dependencies (built from script)
+app/src/main/cpp/deps/
+app/src/main/jniLibs/
+
+# APK files
+*.apk
+*.aab
